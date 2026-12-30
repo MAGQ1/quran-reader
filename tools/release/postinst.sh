@@ -15,6 +15,15 @@ cd /
 
 APP_ID="@APP_ID@"
 
+# LuneOS needs none of this: it registers the service itself when it installs the
+# package, and the app loads its font as a web font there (source/FontCheck.js).
+# Its system is read-only and scripts cannot remount it, so the font copy below
+# would fail, and Preware then takes the whole app off again.
+if [ -e /etc/luneos-release ]; then
+    echo "$APP_ID: LuneOS - nothing to set up"
+    exit 0
+fi
+
 # First: register the recitation fetch service (tools/release/register-service.sh,
 # pasted in here by build-release.js). Before the font steps, because those exit early.
 # @REGISTER_SERVICE@
